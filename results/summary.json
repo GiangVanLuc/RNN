@@ -1,0 +1,153 @@
+{
+  "datasets": {
+    "stock": {
+      "name": "AAPL",
+      "rows": 1259,
+      "features": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "target": "close",
+      "sequence_length": 20,
+      "batch_size": 32,
+      "train_rows": 881,
+      "val_rows": 188,
+      "test_rows": 190,
+      "train_windows": 861,
+      "val_windows": 168,
+      "test_windows": 170,
+      "date_start": "2013-02-08 00:00:00",
+      "date_end": "2018-02-07 00:00:00"
+    },
+    "retail": {
+      "name": "Online Retail II",
+      "rows": 739,
+      "features": [
+        "daily_revenue",
+        "daily_quantity",
+        "transaction_count",
+        "avg_order_value"
+      ],
+      "target": "daily_revenue",
+      "sequence_length": 14,
+      "batch_size": 16,
+      "train_rows": 517,
+      "val_rows": 110,
+      "test_rows": 112,
+      "train_windows": 503,
+      "val_windows": 96,
+      "test_windows": 98,
+      "date_start": "2009-12-01 00:00:00",
+      "date_end": "2011-12-09 00:00:00"
+    }
+  },
+  "experiments": {
+    "stock_pytorch": {
+      "metrics": {
+        "MAE": 7.42640924431296,
+        "MSE": 65.44451360761336,
+        "RMSE": 8.089778341068026,
+        "MAPE_percent": 4.516262184107332,
+        "R2": 0.38052679225098696,
+        "WAPE_percent": 4.60573345235937,
+        "sMAPE_percent": 4.637055890913483,
+        "Bias": -7.406357831169576,
+        "best_epoch": 100,
+        "best_val_loss": 0.0010926790030983586,
+        "seconds": 20.238831520080566
+      },
+      "baseline": {
+        "MAE": 1.5033529411764717,
+        "MSE": 4.464595882352942,
+        "RMSE": 2.112959034707711,
+        "MAPE_percent": 0.9368296349458003,
+        "R2": 0.9577398107177243,
+        "WAPE_percent": 0.9323540763905059,
+        "sMAPE_percent": 0.9371800222652579,
+        "Bias": -0.029941176470588256
+      },
+      "prefix": "aapl_pytorch"
+    },
+    "stock_keras": {
+      "metrics": {
+        "MAE": 5.065814636230468,
+        "MSE": 36.75324168404389,
+        "RMSE": 6.062445190188847,
+        "MAPE_percent": 3.040791246872444,
+        "R2": 0.6521076058766708,
+        "WAPE_percent": 3.141732587845942,
+        "sMAPE_percent": 3.105338916093888,
+        "Bias": -4.824438508875229,
+        "best_epoch": 62,
+        "best_val_loss": 0.00036850705510005355,
+        "seconds": 63.956804513931274
+      },
+      "baseline": {
+        "MAE": 1.5033529411764717,
+        "MSE": 4.464595882352942,
+        "RMSE": 2.112959034707711,
+        "MAPE_percent": 0.9368296349458003,
+        "R2": 0.9577398107177243,
+        "WAPE_percent": 0.9323540763905059,
+        "sMAPE_percent": 0.9371800222652579,
+        "Bias": -0.029941176470588256
+      },
+      "prefix": "aapl_keras"
+    },
+    "retail_pytorch": {
+      "metrics": {
+        "MAE": 13988.933881985411,
+        "MSE": 544306234.8255388,
+        "RMSE": 23330.371510662637,
+        "MAPE_percent": 28.831214187268472,
+        "R2": 0.3920394187451556,
+        "WAPE_percent": 32.10733546910368,
+        "sMAPE_percent": 55.95696448946644,
+        "Bias": -6420.9092349230705,
+        "best_epoch": 42,
+        "best_val_loss": 0.008475049786890546,
+        "seconds": 15.49043607711792
+      },
+      "baseline": {
+        "MAE": 25350.692857142858,
+        "MSE": 1080296146.2787025,
+        "RMSE": 32867.858863617854,
+        "MAPE_percent": 47.937496156259954,
+        "R2": -0.20663227976706677,
+        "WAPE_percent": 58.18479140763338,
+        "sMAPE_percent": 85.75902576675026,
+        "Bias": -1619.3132653061225
+      },
+      "prefix": "online_retail_ii_pytorch"
+    },
+    "retail_keras": {
+      "metrics": {
+        "MAE": 15641.864901247607,
+        "MSE": 621223591.3679389,
+        "RMSE": 24924.35739127368,
+        "MAPE_percent": 31.332037953560782,
+        "R2": 0.3061268978145584,
+        "WAPE_percent": 35.901134995962735,
+        "sMAPE_percent": 62.363963588933466,
+        "Bias": -11984.355902652662,
+        "best_epoch": 8,
+        "best_val_loss": 0.008921980857849121,
+        "seconds": 16.47687005996704
+      },
+      "baseline": {
+        "MAE": 25350.692857142858,
+        "MSE": 1080296146.2787025,
+        "RMSE": 32867.858863617854,
+        "MAPE_percent": 47.937496156259954,
+        "R2": -0.20663227976706677,
+        "WAPE_percent": 58.18479140763338,
+        "sMAPE_percent": 85.75902576675026,
+        "Bias": -1619.3132653061225
+      },
+      "prefix": "online_retail_ii_keras"
+    }
+  }
+}

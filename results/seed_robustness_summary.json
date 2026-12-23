@@ -1,0 +1,86 @@
+{
+  "protocol": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "data_split": "Fixed chronological 70/15/15; scaler fit on train only.",
+    "varying_factor": "Model initialization/training randomness only; same test dates for all seeds.",
+    "baseline": "Persistence is deterministic and shared across the runs."
+  },
+  "summary": [
+    {
+      "dataset": "AAPL",
+      "backend": "pytorch",
+      "n_seeds": 3,
+      "MAE_mean": 6.800732643277037,
+      "MAE_sd": 0.5666427557390334,
+      "RMSE_mean": 7.41545670599798,
+      "RMSE_sd": 0.610791517850859,
+      "R2_mean": 0.47714057446071134,
+      "R2_sd": 0.0870395234679559,
+      "WAPE_percent_mean": 4.217699402935495,
+      "WAPE_percent_sd": 0.3514222566771309,
+      "sMAPE_percent_mean": 4.241632537416103,
+      "sMAPE_percent_sd": 0.35798020200657865,
+      "Bias_mean": -6.776719548244102,
+      "Bias_sd": 0.5707706050363762,
+      "best_epoch_mean": 100.0
+    },
+    {
+      "dataset": "AAPL",
+      "backend": "keras3_torch",
+      "n_seeds": 3,
+      "MAE_mean": 6.701854753082873,
+      "MAE_sd": 1.6298072071807577,
+      "RMSE_mean": 7.721351854677153,
+      "RMSE_sd": 1.6483280754592884,
+      "R2_mean": 0.41852101028733896,
+      "R2_sd": 0.24090166895813156,
+      "WAPE_percent_mean": 4.156377007201013,
+      "WAPE_percent_sd": 1.0107788741587536,
+      "sMAPE_percent_mean": 4.147304364062911,
+      "sMAPE_percent_sd": 1.040138783428342,
+      "Bias_mean": -6.565941846660539,
+      "Bias_sd": 1.7215865877219487,
+      "best_epoch_mean": 48.0
+    },
+    {
+      "dataset": "Online Retail II",
+      "backend": "pytorch",
+      "n_seeds": 3,
+      "MAE_mean": 13667.26786464769,
+      "MAE_sd": 263.2477962748116,
+      "RMSE_mean": 22411.67837005582,
+      "RMSE_sd": 129.77854712791782,
+      "R2_mean": 0.4389641887375652,
+      "R2_sd": 0.0064872490030049735,
+      "WAPE_percent_mean": 31.369049134004715,
+      "WAPE_percent_sd": 0.6042051079662465,
+      "sMAPE_percent_mean": 54.37698005964254,
+      "sMAPE_percent_sd": 0.1137732754821464,
+      "Bias_mean": -5136.223525339556,
+      "Bias_sd": 325.1824140624732,
+      "best_epoch_mean": 28.333333333333332
+    },
+    {
+      "dataset": "Online Retail II",
+      "backend": "keras3_torch",
+      "n_seeds": 3,
+      "MAE_mean": 15992.49323269072,
+      "MAE_sd": 1706.7026340880857,
+      "RMSE_mean": 25066.393888190225,
+      "RMSE_sd": 1573.1432326341062,
+      "R2_mean": 0.2963532148919837,
+      "R2_sd": 0.08964141911537356,
+      "WAPE_percent_mean": 36.70589549862788,
+      "WAPE_percent_sd": 3.917215885138763,
+      "sMAPE_percent_mean": 61.4501534950334,
+      "sMAPE_percent_sd": 4.77272870354933,
+      "Bias_mean": -9769.61710875406,
+      "Bias_sd": 2922.7574399944556,
+      "best_epoch_mean": 10.666666666666666
+    }
+  ]
+}

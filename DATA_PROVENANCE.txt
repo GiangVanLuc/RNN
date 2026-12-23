@@ -1,0 +1,46 @@
+Data provenance and run record
+Recorded: 2026-11-06
+
+SOURCE FILES
+1) dataset/all_stocks_5yr.csv
+   Source used: Plotly public mirror of the S&P 500 dataset
+   URL: https://raw.githubusercontent.com/plotly/datasets/master/all_stocks_5yr.csv
+   File size: 29,580,549 bytes
+   Rows and columns: 619,040 x 7
+   SHA-256: 6AEA253CD19DE60B568143991AAF1FA482456565C389205658D236E595E716CF
+   AAPL selected: 1,259 trading sessions, 2013-02-08 through 2018-02-07
+
+2) dataset/online_retail_II.xlsx
+   Source: UCI Machine Learning Repository, Online Retail II, dataset 502
+   URL: https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip
+   Dataset DOI: 10.24432/C5CG6D; license: CC BY 4.0
+   File size: 45,622,278 bytes
+   Rows: 1,067,371 source transactions across two worksheets
+   SHA-256: BCBE73B35F5B7BABF197FB0CB983A11F5D9FF929078D4AA53D171B1F2DF2E980
+   Processing: remove duplicate rows, cancellations, non-positive quantity/price and invalid dates; aggregate to daily revenue, quantity, invoice count and average order value. Reindex the full calendar and represent days with no valid sales as zero.
+   Result: 739 calendar days, 2009-12-01 through 2011-12-09
+
+EXPERIMENT PROTOCOL
+- Command: python run_all.py
+- Chronological split: 70% train, 15% validation, 15% test; no shuffling
+- Scalers: fit on train only
+- One-step forecast; stock lookback=20, retail lookback=14
+- Persistence baseline: predict the latest observed target
+- Keras: Keras 3.15.1 with PyTorch backend; this run did not use TensorFlow
+- Runtime package versions: PyTorch 2.15.0+cpu, NumPy 2.4.6, pandas 3.1.1, scikit-learn 1.9.1, Matplotlib 3.11.2
+- Metrics, date ranges, row/window counts and best epochs: results/summary.json
+- Test predictions: results/*_predictions.csv
+- Figures: figures/
+
+SELECTED TEST RESULTS
+AAPL, USD; 170 test windows:
+- PyTorch RNN: MAE 7.4264, RMSE 8.0898, R2 0.3805
+- Keras 3 SimpleRNN: MAE 5.0658, RMSE 6.0624, R2 0.6521
+- Persistence: MAE 1.5034, RMSE 2.1130, R2 0.9577
+
+Online Retail II daily revenue, GBP; 98 test windows:
+- PyTorch RNN: MAE 13,988.93, RMSE 23,330.37, R2 0.3920
+- Keras 3 SimpleRNN: MAE 15,641.86, RMSE 24,924.36, R2 0.3061
+- Persistence: MAE 25,350.69, RMSE 32,867.86, R2 -0.2066
+
+The stock data ends in February 2018 and the retail data ends in December 2011. These experiments are historical forecasting benchmarks, not current market data or a trading recommendation.
