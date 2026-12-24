@@ -30,6 +30,19 @@ Hai tệp dữ liệu nguồn không nằm trong repo vì dung lượng lớn. T
 
 RNN tốt hơn phương pháp đối chứng trên chuỗi doanh thu nhưng kém hơn rõ rệt trên AAPL. Kết quả qua ba giá trị khởi tạo nằm trong `results/seed_robustness_summary.json`.
 
+## Thí nghiệm bổ sung
+
+| Nội dung | Lệnh | Kết quả |
+|---|---|---|
+| Nile, Sunspots, GDP: RNN so với mô hình tuyến tính (10 lần chạy); dự báo mức và tốc độ tăng trưởng GDP; kiểm tra gradient của BPTT; gradient tiêu biến | `python run_small_series.py` | `results/small_series.json` |
+| AAPL (dự báo lợi suất) và Online Retail II (thêm thứ trong tuần): Simple RNN, GRU, LSTM và các phương pháp đối chứng | `python run_upgrade.py` | `results/upgrade_aapl.json`, `results/upgrade_retail.json` |
+
+- Trên ba chuỗi nhỏ, RNN không vượt mô hình tuyến tính một cách rõ ràng. Với GDP, dự báo tốc độ tăng trưởng thay cho mức giảm MAE từ 3.213 xuống 67 tỷ USD.
+- Trên AAPL, không mạng nào vượt được cách lấy giá gần nhất. Trên Online Retail II, các mạng một tầng có MAE thấp hơn mô hình tuyến tính khoảng 9–11%.
+- LSTM 6 tầng không ổn định: cùng khởi tạo nhưng khác số luồng CPU cho MAE từ 13.246 đến 17.831 GBP (`results/stacked_lstm_threads.json`).
+
+Hai chương trình dùng dữ liệu trong `data_small/`; riêng phần AAPL của `run_upgrade.py` cần chạy `download_datasets.py` trước.
+
 ## Cài đặt và chạy
 
 ```bash
@@ -47,6 +60,7 @@ python run_seed_robustness.py --seeds 42 123 2026
 
 ```text
 src/         xử lý dữ liệu, mô hình, thước đo, biểu đồ
+data_small/  các chuỗi nhỏ và doanh thu theo ngày, kèm nguồn
 notebooks/   sổ tay theo từng thí nghiệm
 results/     chỉ số và dự báo trên tập kiểm tra
 figures/     biểu đồ
